@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bharat Wire - Real. Raw. Unfiltered.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Playfair Display (Serif for headlines) & Inter (Sans-serif for body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply fonts */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #000000; /* Pure black */
+            color: #f3f4f6; /* Light gray */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- New Animated Hero --- */
+        
+        /* Full-screen container with 3D perspective */
+        #hero {
+            height: 100vh;
+            perspective: 1000px; /* Enable 3D perspective */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* This div will move with parallax */
+        #hero-content {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+
+        /* Base style for all animated text */
+        .hero-text {
+            will-change: transform, opacity;
+            animation: fadeIn 1.5s 0.2s cubic-bezier(0.215, 0.610, 0.355, 1.000) backwards;
+            transition: transform 0.3s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            position: absolute;
+        }
+
+        /* Main Headline: Real Bharat */
+        #hero-text-1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 12vw, 8rem); /* Responsive font size */
+            font-weight: 900;
+            color: #fff;
+            top: 25vh;
+            left: 10vw;
+            animation-delay: 0.2s;
+        }
+        #hero-text-1:hover {
+            transform: scale(1.05) rotate(-2deg);
+            color: #FF9933; /* Saffron */
+        }
+
+        /* Main Headline: Raw Voices */
+        #hero-text-2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 12vw, 8rem); /* Responsive font size */
+            font-weight: 900;
+            color: #fff;
+            top: 45vh;
+            left: 30vw;
+            animation-delay: 0.4s;
+        }
+        #hero-text-2:hover {
+            transform: scale(1.05) rotate(2deg);
+            color: #138808; /* Green */
+        }
+
+        /* Sub-texts */
+        #hero-text-3 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #6b7280; /* gray-500 */
+            top: 20vh;
+            left: 15vw;
+            animation-delay: 0.6s;
+        }
+        #hero-text-4 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #6b7280;
+            top: 65vh;
+            left: 10vw;
+            animation-delay: 0.7s;
+        }
+        #hero-text-5 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #6b7280;
+            top: 75vh;
+            left: 40vw;
+            animation-delay: 0.8s;
+        }
+        #hero-text-6 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #6b7280;
+            top: 50vh;
+            left: 70vw;
+            animation-delay: 0.9s;
+        }
+        #hero-text-7 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #6b7280;
+            top: 30vh;
+            left: 80vw;
+            animation-delay: 1.0s;
+        }
+
+        /* Scroll-down indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: fadeIn 1.5s 1.5s backwards, pulse 2s infinite ease-in-out;
+            color: #9ca3af; /* gray-400 */
+        }
+
+        /* --- Animations --- */
+
+        /* Fade-in for hero text */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Pulse for scroll indicator */
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* On-scroll fade-in for sections */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1.000), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- New "What We Cover" Card --- */
+        .cover-card {
+            background-color: #111827; /* gray-900 */
+            border: 1px solid #374151; /* gray-700 */
+            border-radius: 0.75rem; /* 12px */
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .cover-card:hover {
+            transform: translateY(-10px);
+            border-color: #FF9933; /* Saffron */
+            box-shadow: 0 10px 25px -5px rgba(255, 153, 51, 0.1), 0 10px 10px -5px rgba(255, 153, 51, 0.05);
+        }
+
+        /* --- New "Our Mission" Typographic Element --- */
+        .mission-text-block {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+        .mission-text-block span {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            position: absolute;
+        }
+        .mission-text-1 {
+            color: #FF9933; /* Saffron */
+            opacity: 0.3;
+            transform: translate(-20%, -30%) rotate(-5deg);
+        }
+        .mission-text-2 {
+            color: #FFFFFF; /* White */
+            opacity: 0.3;
+            transform: translate(10%, 0%) rotate(3deg);
+        }
+        .mission-text-3 {
+            color: #138808; /* Green */
+            opacity: 0.3;
+            transform: translate(0%, 30%) rotate(-2deg);
+        }
+
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- 
+      SECTION: Header (Masthead)
+      Now dark to match the new aesthetic.
+    -->
+    <header class="w-full bg-black border-b border-gray-800 py-4 sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            
+            <!-- Left-side: Instagram Icon -->
+            <div class="w-1/3 flex justify-start">
+                <a href="https://www.instagram.com/thebharatwire/" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   title="Follow on Instagram"
+                   class="text-gray-400 hover:text-pink-500 transition duration-300">
+                    <!-- Instagram SVG Icon -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.667 4.77-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.227 1.667-4.77 4.919 4.919C8.416 2.175 8.796 2.163 12 2.163m0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.259 0 12 0Z"/>
+                        <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/>
+                        <circle cx="18.405" cy="5.595" r="1.44"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Center: Logo -->
+            <div class="w-1/3 flex justify-center">
+                <a href="#" class="flex items-center gap-2">
+                    <!-- Logo image is now white for dark mode. I'm using your original for now, but a white one would look better. -->
+                    <img src="WhatsApp Image 2025-11-11 at 02.18.20_78604905.jpg" 
+                         alt="The Bharat Wire Logo" 
+                         class="h-10 w-auto"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                    <!-- Fallback text -->
+                    <span class="text-2xl font-bold font-serif text-white hidden" style="display:none;">THE BHARAT WIRE</span>
+                </a>
+            </div>
+
+            <!-- Right-side: YouTube Icon -->
+            <div class="w-1/3 flex justify-end">
+                <a href="https://www.youtube.com/channel/UCxgPXLdJBZS5lCraTLfzZjw" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   title="Watch on YouTube"
+                   class="text-gray-400 hover:text-red-500 transition duration-300">
+                    <!-- YouTube SVG Icon -->
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.377.505 9.377.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex-grow">
+        
+        <!-- 
+          SECTION: New Animated Hero
+          This is the new full-screen animated section.
+        -->
+        <main id="hero" class="text-center">
+            <div id="hero-content">
+                <h1 id="hero-text-1" class="hero-text">Real Bharat</h1>
+                <h1 id="hero-text-2" class="hero-text">Raw Voices</h1>
+                
+                <span id="hero-text-3" class="hero-text">Geopolitics</span>
+                <span id="hero-text-4" class="hero-text">Street Talks</span>
+                <span id="hero-text-5" class="hero-text">News</span>
+                <span id="hero-text-6" class="hero-text">Reels</span>
+                <span id="hero-text-7" class="hero-text">Unfiltered</span>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="scroll-down">
+                <svg class="w-6 h-6" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+            </div>
+        </main>
+
+        <!-- 
+          SECTION: What We Cover
+          Redesigned with new icons and hover animations.
+        -->
+        <section class="py-24 bg-black reveal">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="font-serif text-4xl font-bold text-center mb-16 text-white">What We Cover</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                    
+                    <!-- Item 1: Geopolitics -->
+                    <div class="cover-card flex flex-col items-center text-center">
+                        <svg class="w-10 h-10 mb-5 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c.24 0 .468.02.69.058M12 21c-.24 0-.468.02-.69.058m1.38 0A9.004 9.004 0 0 1 12 3c-2.4 0-4.6.932-6.216 2.443M12 3c.24 0 .468-.02.69-.058M12 3c-.24 0-.468-.02-.69-.058m6.9 2.443A9.004 9.004 0 0 1 12 21m0-18a9.004 9.004 0 0 0-8.716 6.747M12 3.058A9.004 9.004 0 0 1 12 21m0-18a9.004 9.004 0 0 0-8.716 6.747M12 3.058A9.004 9.004 0 0 1 12 21M3.284 5.443A9.004 9.004 0 0 0 12 3m0 18a9.004 9.004 0 0 0 8.716-6.747m0 0A9.004 9.004 0 0 0 12 3m8.716 6.747A9.004 9.004 0 0 1 12 21M3.284 5.443A9.004 9.004 0 0 1 12 21m-8.716 0A9.004 9.004 0 0 1 12 3m-8.716 0A9.004 9.004 0 0 0 12 21" /></svg>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Geopolitics</h3>
+                        <p class="text-gray-400 text-sm">Clear-eyed analysis of the global and national developments that shape our world.</p>
+                    </div>
+
+                    <!-- Item 2: News -->
+                    <div class="cover-card flex flex-col items-center text-center">
+                        <svg class="w-10 h-10 mb-5 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18V7.5a2.25 2.25 0 0 1 2.25-2.25h3.375m13.5 0c0-1.147-.923-2.075-2.075-2.075S17.075 3.178 17.075 4.325v1.8c0 1.147.923 2.075 2.075 2.075s2.075-.928 2.075-2.075v-1.8Z" /></svg>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">News</h3>
+                        <p class="text-gray-400 text-sm">The headlines that matter, reported directly and concisely, without the noise.</p>
+                    </div>
+
+                    <!-- Item 3: Reels -->
+                    <div class="cover-card flex flex-col items-center text-center">
+                        <svg class="w-10 h-10 mb-5 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.0.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9A2.25 2.25 0 0 0 13.5 5.25h-9A2.25 2.25 0 0 0 2.25 7.5v9A2.25 2.25 0 0 0 4.5 18.75Z" /></svg>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Reels</h3>
+                        <p class="text-gray-400 text-sm">Powerful, engaging, and fast-paced short videos that capture the pulse of the moment.</p>
+                    </div>
+
+                    <!-- Item 4: Street Talks -->
+                    <div class="cover-card flex flex-col items-center text-center">
+                        <svg class="w-10 h-10 mb-5 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 10.648a.75.75 0 0 1 0 1.204l-5.603 3.113.006 1.74a.75.75 0 0 1-1.085.67L8.9 14.852l-3.53 1.96a.75.75 0 0 1-1.085-.67V7.858a.75.75 0 0 1 1.085-.67l3.53 1.96 3.53-1.96a.75.75 0 0 1 1.085.67l-.006 1.74 5.603 3.113Z" /></svg>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Street Talks</h3>
+                        <p class="text-gray-400 text-sm">Raw, on-the-ground conversations with the real people of India. No filters, just voice.</p>
+                    </div>
+
+                    <!-- Item 5: Unfiltered -->
+                    <div class="cover-card flex flex-col items-center text-center">
+                        <svg class="w-10 h-10 mb-5 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Unfiltered</h3>
+                        <p class="text-gray-400 text-sm">Deep dives and long-form content that go beyond the surface, telling the full story.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          SECTION: Our Mission
+          Redesigned to remove the image and add a typographic element.
+        -->
+        <section class="py-32 bg-black reveal">
+            <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                <div class="md:pr-10">
+                    <span class="font-bold text-sm uppercase tracking-widest text-orange-400">Our Mission</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-extrabold mt-4 mb-6 text-white">We are The Bharat Wire.</h2>
+                    <p class="text-lg text-gray-300 mb-4 leading-relaxed">
+                        We believe in the power of authentic stories. In an age of noise, our mission is to cut through the spin and bring you the raw voices and real issues from every corner of Bharat. 
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        We are independent, unfiltered, and committed to showing you the pulse of India and the world, just as it is.
+                    </p>
+                </div>
+                <!-- This replaces the placeholder image -->
+                <div class="mission-text-block">
+                    <span class="mission-text-1">Real</span>
+                    <span class="mission-text-2">Raw</span>
+                    <span class="mission-text-3">Unfiltered</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 
+      SECTION: Page Footer
+      Simple, dark footer.
+    -->
+    <footer class="w-full p-8 text-center text-gray-500 text-sm bg-black border-t border-gray-800">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2025 The Bharat Wire. All rights reserved.</p>
+            <div class="flex gap-4 items-center">
+                <a href="https://www.youtube.com/channel/UCxgPXLdJBZS5lCraTLfzZjw" target="_blank" rel="noopener" class="hover:text-red-500 transition-colors">YouTube</a>
+                <span class="text-gray-700">|</span>
+                <a href="https://www.instagram.com/thebharatwire/" target="_blank" rel="noopener" class="hover:text-pink-500 transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Hero Parallax Scroll Effect ---
+            const heroContent = document.getElementById('hero-content');
+            if(heroContent) {
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.scrollY;
+                    // Move content up at half the scroll speed for a parallax effect
+                    // Only apply this effect within the hero section's height
+                    if (scrollY < window.innerHeight) {
+                        heroContent.style.transform = `translateY(${scrollY * 0.5}px)`;
+                    }
+                });
+            }
+
+            // --- Section Fade-in on Scroll ---
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Optional: stop observing once it's visible
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
